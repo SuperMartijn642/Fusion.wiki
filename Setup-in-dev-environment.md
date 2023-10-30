@@ -22,7 +22,7 @@ To load Fusion into your Fabric project, add the following dependencies to the `
 ```gradle
 dependencies {
     // Fusion
-    implementation fg.deobf("maven.modrinth:fusion-connected-textures:<fusion-version>-mc<minecraft-version>")
+    implementation fg.deobf("maven.modrinth:fusion-connected-textures:<fusion-version>-fabric-mc<minecraft-version>")
 }
 ```
 Available versions of Fusion can be found on [Fusion's page on Modrinth](https://modrinth.com/mod/fusion-connected-textures/versions).  
@@ -40,7 +40,7 @@ To load Fusion into your Forge 1.13+ project, add the following dependencies to 
 ```gradle
 dependencies {
     // Fusion
-    implementation fg.deobf("maven.modrinth:fusion-connected-textures:<fusion-version>-mc<minecraft-version>")
+    implementation fg.deobf("maven.modrinth:fusion-connected-textures:<fusion-version>-forge-mc<minecraft-version>")
 }
 ```
 Available versions of Fusion can be found on [Fusion's page on Modrinth](https://modrinth.com/mod/fusion-connected-textures/versions).  
@@ -60,7 +60,7 @@ To load Fusion into your Forge 1.12 project, add the following dependencies to t
 ```gradle
 dependencies {
     // Fusion
-    implementation fg.deobf("maven.modrinth:fusion-connected-textures:<fusion-version>-mc<minecraft-version>")
+    implementation fg.deobf("maven.modrinth:fusion-connected-textures:<fusion-version>-forge-mc<minecraft-version>")
 }
 ```
 Available versions of Fusion can be found on [Fusion's page on Modrinth](https://modrinth.com/mod/fusion-connected-textures/versions).  
