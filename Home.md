@@ -8,6 +8,8 @@ Here you can find how to use Fusion's default textures types, such as connected 
 ### For resource packs:
 - [[Fusion texture types|Default-Texture-Types]]
 - [[Fusion model types|Default-Model-Types]]
+- [[Optional Fusion integration|Optional-Fusion-Overwrites]]
+- [[Block overlay example|Block-Overlay-Example]]
 
 ### For mod developers:
 - [[Setup Fusion in dev environment|Setup-in-dev-environment]]
