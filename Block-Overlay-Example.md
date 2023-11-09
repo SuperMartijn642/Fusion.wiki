@@ -88,6 +88,4 @@ Here's what the model should look like:
 
 ## End result
 If you have everything setup correctly, the end result should look like this:  
-TODO put large gifs in git repository
-![Gravel with a sand block overlay](https://imgur.com/I6Whhhe.gif)
-<img alt='Gravel with a sand block overlay' src='https://imgur.com/I6Whhhe.gif'>
+<img alt='Gravel with a sand block overlay' width='600' src='https://github.com/SuperMartijn642/Fusion/blob/1e8ef54fdcf4c601e5e78308a8e311a88a030956/images/examples/block%20overlays/result.gif?raw=true'>
