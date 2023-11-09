@@ -49,7 +49,7 @@ Here is an example of the scrolling texture type used to create a conveyor belt:
 </td></tr></table>
 
 ## Connecting textures
-Connecting texture are textures with a special layout which allows them to connect to other blocks when combined with the connecting model type. Fusion offers 5 connected texture layouts: simple, full, compact, horizontal, vertical.
+Connecting texture are textures with a special layout which allows them to connect to other blocks when combined with the connecting model type. Fusion offers 5 connected texture layouts: simple, full, compact, horizontal, vertical. Templates for all the layout can be found in [this Imgur post](https://imgur.com/a/X86666B).
 
 ### Simple layout
 The simple layout allows textures to connect to their four direct neighbors. This is ideal for more organic texture which don't have a clear border.
@@ -96,7 +96,7 @@ The compact layout consists of only 5 tiles and is intended to give a seemingly 
 }
 ```
 </td><td>
-`<img width='500' src='https://imgur.com/MJtt91t.png' alt='Full connected texture example'>` TODO
+<img width='500' src='https://imgur.com/gJjaObx.png' alt='Compact connected texture example'>
 </td></tr></table>
 
 ### Horizontal layout
@@ -112,7 +112,7 @@ The horizontal layout allows textures to connect just horizontally.
 }
 ```
 </td><td>
-`<img width='500' src='https://imgur.com/MJtt91t.png' alt='Full connected texture example'>` TODO
+<img width='500' src='https://imgur.com/3F7ab43.png' alt='Horizontal connected texture example'>
 </td></tr></table>
 
 ### Vertical layout
@@ -128,5 +128,23 @@ The vertical layout allows textures to connect just vertically.
 }
 ```
 </td><td>
-`<img width='500' src='https://imgur.com/MJtt91t.png' alt='Full connected texture example'>` TODO
+<img width='200' src='https://imgur.com/K5XwOZs.png' alt='Vertical connected texture example'>
 </td></tr></table>
+
+### Render type overwrites
+In order to allow for block overlays, connecting textures can specify a render type to be used. The render type can allow the use of transparent textures on otherwise opaque blocks. The render type is specified through the `render_type` key and can have the following values:
+| render type | description |
+| :---------: | ----------- |
+| `opaque` | Pixels in the texture will be rendered fully opaque |
+| `cutout` | Every pixel in the texture will be either fully transparent or fully opaque |
+| `translucent` | Pixels will be rendered with the transparency in the texture |
+
+Here's an example for a connecting texture which uses the `translucent` render type:
+```json
+{
+   "fusion": {
+      "type": "connecting",
+      "render_type": "translucent"
+   }
+}
+```
