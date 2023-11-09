@@ -49,8 +49,10 @@ Here is an example of the scrolling texture type used to create a conveyor belt:
 </td></tr></table>
 
 ## Connecting textures
-Connecting texture are textures with a special layout which allows them to connect to other blocks when combined with the connecting model type. Fusion offers two connected texture layouts, full and simple.
+Connecting texture are textures with a special layout which allows them to connect to other blocks when combined with the connecting model type. Fusion offers 5 connected texture layouts: simple, full, compact, horizontal, vertical.
+
 ### Simple layout
+The simple layout allows textures to connect to their four direct neighbors. This is ideal for more organic texture which don't have a clear border.
 <table><tr><td>
 
 ```json
@@ -66,6 +68,7 @@ Connecting texture are textures with a special layout which allows them to conne
 </td></tr></table>
 
 ### Full layout
+The full layout allows textures to connect to all eight neighboring blocks, so also diagonally. It is the most extensive layout and thus also allows the most control over connections. Most of the other layouts can also be achieved using the full layout, however it is advisable to use a simpler layout if possible to avoid duplicate tiles.
 <table><tr><td>
 
 ```json
@@ -78,4 +81,52 @@ Connecting texture are textures with a special layout which allows them to conne
 ```
 </td><td>
 <img width='500' src='https://imgur.com/MJtt91t.png' alt='Full connected texture example'>
+</td></tr></table>
+
+### Compact layout
+The compact layout consists of only 5 tiles and is intended to give a seemingly complex connection pattern with little effort. It contains an end tile, a center tile, a vertical section, a horizontal section and a cross section.
+<table><tr><td>
+
+```json
+{
+   "fusion": {
+      "type": "connecting",
+      "layout": "compact"
+   }
+}
+```
+</td><td>
+`<img width='500' src='https://imgur.com/MJtt91t.png' alt='Full connected texture example'>` TODO
+</td></tr></table>
+
+### Horizontal layout
+The horizontal layout allows textures to connect just horizontally.
+<table><tr><td>
+
+```json
+{
+   "fusion": {
+      "type": "connecting",
+      "layout": "horizontal"
+   }
+}
+```
+</td><td>
+`<img width='500' src='https://imgur.com/MJtt91t.png' alt='Full connected texture example'>` TODO
+</td></tr></table>
+
+### Vertical layout
+The vertical layout allows textures to connect just vertically.
+<table><tr><td>
+
+```json
+{
+   "fusion": {
+      "type": "connecting",
+      "layout": "vertical"
+   }
+}
+```
+</td><td>
+`<img width='500' src='https://imgur.com/MJtt91t.png' alt='Full connected texture example'>` TODO
 </td></tr></table>
