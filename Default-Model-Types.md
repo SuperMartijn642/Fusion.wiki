@@ -49,3 +49,39 @@ There are 6 types of connection predicates available by default:
 - `and`: connects if all given predicates are satisfied
 - `or`: connects if at least one of the given predicates is satisfied
 - `not`: connects only if the given predicate is **not** satisfied
+
+### Connections per texture
+In case you have more than one connected texture on a model, the connections can also be specified per texture. This is again done through the `connections` key, however this time it contains an object with one array per texture.
+Here is an example of a model where the `#blue` texture will connect to ice, the `#red` texture will connect to netherrack and the all the other textures will connect to dirt:
+```json
+{
+   "loader": "fusion:model",
+   "type": "connecting",
+   "connections": {
+      "blue": [
+         "type": "match_block",
+         "block": "ice"
+      ]
+      "red": [
+         "type": "match_block",
+         "block": "netherrack"
+      ]
+      "default": [
+         "type": "match_block",
+         "block": "dirt"
+      ]
+   },
+   "parent": "block/cube",
+   "textures": {
+      "blue": "block/texture1"
+      "red": "block/texture2"
+      "all": "block/texture3"
+      "up": "#blue",
+      "down": "#blue",
+      "north": "#red",
+      "east": "#red",
+      "south": "#all",
+      "west": "#all",
+   }
+}
+```
