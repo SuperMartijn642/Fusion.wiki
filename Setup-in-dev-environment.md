@@ -1,6 +1,6 @@
 # Setup
 In order to load Fusion into your gradle project, we will use the [Modrinth maven](https://docs.modrinth.com/docs/tutorials/maven/). To add the maven repository, simply put the following snippet into your `build.gradle`:
-```
+```gradle
 repositories {
     exclusiveContent {
         forRepository {
@@ -27,9 +27,14 @@ dependencies {
 ```
 Available versions of Fusion can be found on [Fusion's page on Modrinth](https://modrinth.com/mod/fusion-connected-textures/versions).  
 Finally, we need to add a dependency on Fusion in the `fabric.mod.json` file. This can be accomplished by adding the following snippet to `depends`:
-```json
+```yaml
 {
+    # Fusion as a required dependency
     "depends": {
+        "fusion": ">=1.0.0"
+    }
+    # Fusion as an optional dependency
+    "recommends": {
         "fusion": ">=1.0.0"
     }
 }
@@ -46,7 +51,14 @@ dependencies {
 Available versions of Fusion can be found on [Fusion's page on Modrinth](https://modrinth.com/mod/fusion-connected-textures/versions).  
 Finally, we need to add a dependency on Fusion in the `mods.toml` file. This can be accomplished by adding the following snippet:
 ```toml
-# Add a dependency on Fusion
+# Fusion as a required dependency
+[[dependencies.<your-mod-id>]]
+    modId="fusion"
+    mandatory=true
+    versionRange="[1.0.0,)"
+    ordering="NONE"
+    side="CLIENT"
+# Fusion as an optional dependency
 [[dependencies.<your-mod-id>]]
     modId="fusion"
     mandatory=true
@@ -66,5 +78,8 @@ dependencies {
 Available versions of Fusion can be found on [Fusion's page on Modrinth](https://modrinth.com/mod/fusion-connected-textures/versions).  
 Finally, we need to add a dependency on Fusion. For this, you'll need to go to your main class containing the `@Mod` annotation. Then simply add the following dependency:
 ```java
+// Fusion as a required dependency
 @Mod(..., dependencies = "required-after:fusion@1.0.0")
+// Fusion as an optional dependency
+@Mod(..., dependencies = "after:fusion@1.0.0")
 ```
