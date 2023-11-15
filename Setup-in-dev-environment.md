@@ -79,7 +79,7 @@ Available versions of Fusion can be found on [Fusion's page on Modrinth](https:/
 Finally, we need to add a dependency on Fusion. For this, you'll need to go to your main class containing the `@Mod` annotation. Then simply add the following dependency:
 ```java
 // Fusion as a required dependency
-@Mod(..., dependencies = "required-after:fusion@1.0.0")
+@Mod(..., dependencies = "required-after-client:fusion@1.0.0")
 // Fusion as an optional dependency
-@Mod(..., dependencies = "after:fusion@1.0.0")
+@Mod(..., dependencies = "after-client:fusion@1.0.0")
 ```
