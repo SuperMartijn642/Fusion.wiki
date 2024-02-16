@@ -22,7 +22,7 @@ To load Fusion into your Fabric project, add the following dependencies to the `
 ```gradle
 dependencies {
     // Fusion
-    implementation "maven.modrinth:fusion-connected-textures:<fusion-version>-fabric-mc<minecraft-version>"
+    modImplementation "maven.modrinth:fusion-connected-textures:<fusion-version>-fabric-mc<minecraft-version>"
 }
 ```
 Available versions of Fusion can be found on [Fusion's page on Modrinth](https://modrinth.com/mod/fusion-connected-textures/versions).  
