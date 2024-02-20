@@ -47,8 +47,11 @@ There are 6 types of connection predicates available by default:
 - `match_block`: connects to blocks of a given type
   - `block`: the block which should be matched
 - `and`: connects if all given predicates are satisfied
+  - `predicates`: predicates which need to be satisfied
 - `or`: connects if at least one of the given predicates is satisfied
+  - `predicates`: predicates of which one needs to be satisfied
 - `not`: connects only if the given predicate is **not** satisfied
+  - `predicate`: predicate of which the inverse will be taken
 
 ### Connections per texture
 In case you have more than one connected texture on a model, the connections can also be specified per texture. This is again done through the `connections` key, however this time it contains an object with one array per texture.
