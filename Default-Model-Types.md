@@ -46,6 +46,10 @@ There are 6 types of connection predicates available by default:
 - `is_same_state`: connects to blocks with the same type and block properties as itself
 - `match_block`: connects to blocks of a given type
   - `block`: the block which should be matched
+- `match_state`: connects to blocks of a given type which match the given state properties
+  - `block`: the block which should be matched
+  - `properties`: an object where each key is the name of the property and its corresponding value is an array with allowed values for the property
+- `is_face_visible`: connects if the face of the neighboring block is visible
 - `and`: connects if all given predicates are satisfied
   - `predicates`: predicates which need to be satisfied
 - `or`: connects if at least one of the given predicates is satisfied
