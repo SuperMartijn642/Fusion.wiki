@@ -1,7 +1,7 @@
 This section covers how to structure your resource pack in a way that Fusion can be used as an optional dependency.
 
 ## Overwrites folder
-Fusion allows you to override certain file whenever Fusion is installed. This way a resourcepack can have optional files for Fusion which will only be loaded if Fusion is present.  
+Fusion allows you to override certain files whenever Fusion is installed. This way a resourcepack can have optional files for Fusion which will only be loaded if Fusion is present.  
 To this end, Fusion adds a new property to the `pack.mcmeta` file. The property key is `overrides_folder` and it should be located in the `fusion` section. An example of how the file would be structured is shown here:
 ```yaml
 {
