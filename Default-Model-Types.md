@@ -64,11 +64,11 @@ Here is an example of a model where the `#blue` texture will connect to ice, the
       "blue": [
          "type": "match_block",
          "block": "ice"
-      ]
+      ],
       "red": [
          "type": "match_block",
          "block": "netherrack"
-      ]
+      ],
       "default": [
          "type": "match_block",
          "block": "dirt"
@@ -77,14 +77,14 @@ Here is an example of a model where the `#blue` texture will connect to ice, the
    "parent": "block/cube",
    "textures": {
       "blue": "block/texture1"
-      "red": "block/texture2"
-      "all": "block/texture3"
+      "red": "block/texture2",
+      "all": "block/texture3",
       "up": "#blue",
       "down": "#blue",
       "north": "#red",
       "east": "#red",
       "south": "#all",
-      "west": "#all",
+      "west": "#all"
    }
 }
 ```
