@@ -65,22 +65,22 @@ Here is an example of a model where the `#blue` texture will connect to ice, the
    "loader": "fusion:model",
    "type": "connecting",
    "connections": {
-      "blue": [
+      "blue": {
          "type": "match_block",
          "block": "ice"
-      ],
-      "red": [
+      },
+      "red": {
          "type": "match_block",
          "block": "netherrack"
-      ],
-      "default": [
+      },
+      "default": {
          "type": "match_block",
          "block": "dirt"
-      ]
+      }
    },
    "parent": "block/cube",
    "textures": {
-      "blue": "block/texture1"
+      "blue": "block/texture1",
       "red": "block/texture2",
       "all": "block/texture3",
       "up": "#blue",
