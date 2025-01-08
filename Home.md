@@ -32,5 +32,5 @@ Here you can find how to use Fusion's default textures types, such as connected 
 - [[Custom entity models|Entity-Models]] ✔
 - [[Entity model modifiers|Entity-Model-Modifiers]] ✔
 
-## Examples:
+## Examples
 You can find examples for the various resource pack features added by Fusion [in the Fusion Examples repository](https://github.com/SuperMartijn642/FusionExamples).

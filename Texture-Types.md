@@ -148,7 +148,7 @@ The vertical layout allows textures to connect just vertically.
 }
 ```
 </td><td>
-<img width='200' src='images/vertical%20animation%20large.gif' alt='Vertical connected texture example'>
+<img width='500' src='images/vertical%20animation%20large.gif' alt='Vertical connected texture example'>
 </td></tr></table>
 
 ### Overlay layout
