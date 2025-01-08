@@ -27,7 +27,7 @@ The following base properties are available:
 | `tinting` | `biome_grass`, `biome_foliage`, `biome_water` | None | Overrides the texture tinting to the set method rather than what is hardcoded for the block. (usually no tinting, or think blocks like grass, vines, or leaves) |
 
 > [!IMPORTANT]  
-> The `emissive` and `render_type` properties must be used in combination with the `base` model type. For more info on the base model type see [Base Models](Model-Types#Base%20models). TODO verify this works
+> The `emissive` and `render_type` properties must be used in combination with the `base` model type. For more info on the base model type see [Base Models](Model-Types#base-models).
 
 The `render_type` property can allow the use of transparent textures on otherwise opaque blocks. Setting the render type to `opaque` would mean pixels in the texture will be rendered fully opaque, to `cutout` would mean every pixel in the texture will be either fully transparent or fully opaque, and `translucent` would mean pixels will be rendered with the transparency in the texture.
 
@@ -50,7 +50,7 @@ Here is an example of what the metadata file for a base texture could look like:
 Connecting textures are textures with a special layout which allows them to connect to other blocks when combined with the connecting model type. Fusion offers 5 connected texture layouts: simple, full, compact, horizontal, vertical.
 
 > [!IMPORTANT]  
-> The `connecting` texture type must be used in combination with the `connecting` model type. For more info on the connecting model type see [Connecting Models](Model-Types#Connecting%20models). TODO verify this works
+> The `connecting` texture type must be used in combination with the `connecting` model type. For more info on the connecting model type see [Connecting Models](Model-Types#connecting-models).
 
 > [!TIP]  
 > Templates for all the connecting texture layouts can be found [in the Fusion Examples repository](https://github.com/SuperMartijn642/FusionExamples/tree/main/templates).
@@ -171,7 +171,7 @@ The overlay layout is intended for block overlays and works by overlaying multip
 Continuous textures are textures which stretch over multiple blocks. This allows for patterns larger than single block.
 
 > [!IMPORTANT]  
-> The `continuous` texture type must be used in combination with the `base` model type. For more info on the base model type see [Base Models](Model-Types#Base%20models). TODO verify this works
+> The `continuous` texture type must be used in combination with the `base` model type. For more info on the base model type see [Base Models](Model-Types#base-models).
 
 The continuous texture type uses the identifier `continuous` and has two properties:
 | key | values | default | description |
@@ -203,7 +203,7 @@ In Minecraft, the example would look like this:
 Random textures are a type of texture which has an image consisting of multiple tiles from which one is chosen at random.
 
 > [!IMPORTANT]  
-> The `random` texture type must be used in combination with the `base` model type. For more info on the base model type see [Base Models](Model-Types#Base%20models). TODO verify this works
+> The `random` texture type must be used in combination with the `base` model type. For more info on the base model type see [Base Models](Model-Types#base-models).
 
 The random texture type uses the identifier `random` and has the following properties:
 | key | values | default | description |

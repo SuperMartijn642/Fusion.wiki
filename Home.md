@@ -18,7 +18,7 @@ Here you can find how to use Fusion's default textures types, such as connected 
 - [[Data providers|Data-Providers]] ✔
 
 ### Block and item models:
-- [[Fusion texture types|Texture-Types]]
+- [[Fusion texture types|Texture-Types]] ✔
 - [[Fusion model types|Model-Types]] ✔
 - [[Item model modifiers|Item-Model-Modifiers]] ✔
 - [[Block model modifiers|Block-Model-Modifiers]] ✔
@@ -34,14 +34,3 @@ Here you can find how to use Fusion's default textures types, such as connected 
 
 ## Examples:
 You can find examples for the various resource pack features added by Fusion [in the Fusion Examples repository](https://github.com/SuperMartijn642/FusionExamples).
-
-
-### For resource packs:
-- [[Fusion texture types|Default-Texture-Types]]
-- [[Fusion model types|Default-Model-Types]]
-- [[Optional Fusion integration|Optional-Fusion-Overwrites]]
-- [[Block overlay example|Block-Overlay-Example]]
-
-### For mod developers:
-- [[Setup Fusion in dev environment|Setup-in-dev-environment]]
-- [[Data providers|Data-Providers]]
