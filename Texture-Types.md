@@ -148,7 +148,7 @@ The vertical layout allows textures to connect just vertically.
 }
 ```
 </td><td>
-<img width='500' src='images/vertical%20animation%20large.gif' alt='Vertical connected texture example'>
+<img width='200' src='images/vertical%20animation%20large.gif' alt='Vertical connected texture example'>
 </td></tr></table>
 
 ### Overlay layout
@@ -164,7 +164,7 @@ The overlay layout is intended for block overlays and works by overlaying multip
 }
 ```
 </td><td>
-<img width='200' src='images/overlay%20animation%20large.gif' alt='Overlay connected texture example'>
+<img width='500' src='images/overlay%20animation%20large.gif' alt='Overlay connected texture example'>
 </td></tr></table>
 
 ## Continuous textures
