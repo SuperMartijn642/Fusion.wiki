@@ -9,19 +9,27 @@ These steps will use Windows and you will need the vanilla Minecraft launcher an
 
 We will obtain the resources from the files downloaded by the Minecraft launcher.
 As such you will need to create a profile for the Minecraft version you want to use.  
-To create a profile for a specific Minecraft version, select the Java Edition game and go to the 'Installations' tab. In the 'Installations' tab, click on the 'New installation' button.
-![vanilla resource 1.png](images/vanilla%20resource%201.png)  
-In the form that shows up, you can enter a name for the profile and then select the Minecraft version you want to use. Then click on 'Install' to create the profile.
-![vanilla resources 2.png](images/vanilla%20resources%202.png)  
-After clicking 'Install', a progress bar should show up at the bottom of the launcher. Once the progress bar is complete and you can click on 'Play', you are good to go.
-![vanilla resources 3.png](images/vanilla%20resources%203.png)  
+To create a profile for a specific Minecraft version, select the Java Edition game and go to the 'Installations' tab. In the 'Installations' tab, click on the 'New installation' button.  
+
+<img src='images/vanilla%20resources%201.png' width='80%' />  
+
+In the form that shows up, you can enter a name for the profile and then select the Minecraft version you want to use. Then click on 'Install' to create the profile.  
+
+<img src='images/vanilla%20resources%202.png' width='80%' />  
+
+After clicking 'Install', a progress bar should show up at the bottom of the launcher. Once the progress bar is complete and you can click on 'Play', you are good to go.  
+
+<img src='images/vanilla%20resources%203.png' width='80%' />  
+
 For the remaining steps you will not need the Minecraft launcher.
 
 ### 2. Finding the Minecraft directory
 
 We will need to open the folder where the Minecraft launcher stores its files.
-To do so, press Windows + R or search for 'Run' in the start menu. In the window that pops up enter `%appdata%/.minecraft` in the text field and click on 'OK'.
+To do so, press Windows + R or search for 'Run' in the start menu. In the window that pops up enter `%appdata%/.minecraft` in the text field and click on 'OK'.  
+
 ![vanilla resources 4.png](images/vanilla%20resources%204.png)  
+
 This will open up the Minecraft directory which is needed for the next steps.
 
 ### 3. Extracting the game files
