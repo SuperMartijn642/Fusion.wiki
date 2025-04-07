@@ -11,7 +11,7 @@ We will obtain the resources from the files downloaded by the Minecraft launcher
 As such you will need to create a profile for the Minecraft version you want to use.  
 To create a profile for a specific Minecraft version, select the Java Edition game and go to the 'Installations' tab. In the 'Installations' tab, click on the 'New installation' button.  
 
-<img src='images/vanilla%20resources%201.png' width='80%' />  
+<img src='images/vanilla%20resource%201.png' width='80%' />  
 
 In the form that shows up, you can enter a name for the profile and then select the Minecraft version you want to use. Then click on 'Install' to create the profile.  
 
