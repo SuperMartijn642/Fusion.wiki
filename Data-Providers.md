@@ -1,5 +1,5 @@
 # Data Providers
-Data providers allow generating resources usually present in resource packs and data packs through code. Fusion provides two data providers; `FusionModelProvider` which allows generation of model files, and `FusionTextureMetadataProvider` which allows generation of texture metadata. See the [Data Provider Usage](#Data-Provider-Usage) section for how to registrator and run data providers on Forge and Fabric.
+Data providers allow generating resources usually present in resource packs and data packs through code. Fusion provides two data providers; `FusionModelProvider` which allows generation of model files, and `FusionTextureMetadataProvider` which allows generation of texture metadata. See the [Data Provider Usage](#Data-Provider-Usage) section for how to register and run data providers on Forge and Fabric.
 
 ## Fusion Model Provider
 The `FusionModelProvider` allows generating model JSON files for any Fusion `ModelType`. In order to use `FusionModelProvider`, one must extend the class and override `FusionModelProvider#generate`:
