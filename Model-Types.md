@@ -155,7 +155,7 @@ There are 11 types of connection predicates available:
   - `block`: the block which should be matched
   - `properties`: an object where each key is the name of the property and its corresponding value is an array with allowed values for the property
 - `is_direction`: connects only to the given directions
-  - a direction or array of directions which should be matched, directions `top`, `top_right`, `right`, `bottom_right`, `bottom`, `bottom_left`, `left`, `top_left`
+  - `direction`/`directions`: a direction or array of directions which should be matched, directions `top`, `top_right`, `right`, `bottom_right`, `bottom`, `bottom_left`, `left`, `top_left`
 - `is_face_visible`: connects if the face of the neighboring block is visible
 - `and`: connects if all given predicates are satisfied
   - `predicates`: predicates which all need to be satisfied
