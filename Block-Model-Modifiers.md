@@ -40,3 +40,19 @@ A block model modifier for regular glass panes with the `pane_culling_fix` optio
    "pane_culling_fix": true
 }
 ```
+
+### Breaking overlay
+When overlaying multiple quads, it may result in stacked breaking overlay textures which amplifies the transparent parts of the breaking overlay. To avoid this, the `show_breaking_overlay` option can be used to only apply the breaking overlay to the original model and not any appended models.
+
+A block model modifier which disables the breaking overlay for appended models would look as follows:
+```json
+{
+   "targets": [
+      "diamond_ore"
+   ],
+   "append": [
+      "block/diamond_overlay"
+   ],
+   "show_breaking_overlay": false
+}
+```
