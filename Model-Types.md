@@ -163,3 +163,124 @@ There are 11 types of connection predicates available:
   - `predicates`: predicates of which one needs to be satisfied
 - `not`: connects only if the given predicate is **not** satisfied
   - `predicate`: predicate of which the inverse will be taken
+
+<details>
+  <summary> Examples of connection predicates </summary>
+
+  #### `is_same_block`
+  ```json
+  {
+      "type": "is_same_block"
+  }
+  ```
+  #### `is_same_state`
+  ```json
+  {
+      "type": "is_same_state"
+  }
+  ```
+  #### `match_block`
+  Evaluates to true when the block in the connection direction is a Redstone Torch.
+  ```json
+  {
+      "type": "match_block",
+      "block": "restone_torch"
+  }
+  ```
+  #### `match_state`
+  Evaluates to true when the block in the connection direction is a Redstone Torch that is off.
+  ```json
+  {
+      "type": "match_state",
+      "block": "restone_torch",
+      "properties": {
+          "lit": "false"
+      }
+  }
+  ```
+  #### `match_block_in_front`
+  Evaluates to true when the block in front of the block in the connection direction is a Redstone Torch.
+  ```json
+  {
+      "type": "match_block_in_front",
+      "block": "restone_torch"
+  }
+  ```
+  #### `match_state_in_front`
+  Evaluates to true when the block in front of the block in the connection direction is a Redstone Torch that is off.
+  ```json
+  {
+      "type": "match_state_in_front",
+      "block": "restone_torch",
+      "properties": {
+          "lit": "false"
+      }
+  }
+  ```
+  #### `is_direction`
+  Evaluates to true for connection direction `right`.
+  ```json
+  {
+      "type": "is_direction",
+      "direction": "right"
+  }
+  ```
+  Evaluates to true for connection directions `top` and `bottom`.
+  ```json
+  {
+      "type": "is_direction",
+      "directions": [ "top", "bottom" ]
+  }
+  ```
+  #### `is_face_visible`
+  Evaluates to true when face of the block in the connection direction is visible.
+  ```json
+  {
+      "type": "is_face_visible"
+  }
+  ```
+  #### `and`
+  Evaluates to true when face of the block in the connection direction is visible **and** the block in the connection direction is gravel.
+  ```json
+  {
+      "type": "and",
+      "predicates": [
+          {
+              "type": "is_face_visible"
+          },
+          {
+              "type": "match_block",
+              "block": "gravel"
+          }
+      ]
+  }
+  ```
+  #### `or`
+  Evaluates to true when the block in the connection direction is sand **or** the block in the connection direction is gravel.
+  ```json
+  {
+      "type": "or",
+      "predicates": [
+          {
+              "type": "match_block",
+              "block": "sand"
+          },
+          {
+              "type": "match_block",
+              "block": "gravel"
+          }
+      ]
+  }
+  ```
+  #### `not`
+  Evaluates to true when the block in the connection direction is **not** sand.
+  ```json
+  {
+      "type": "not",
+      "predicate": {
+          "type": "match_block",
+          "block": "sand"
+      }
+  }
+  ```
+</details>
