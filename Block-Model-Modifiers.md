@@ -15,7 +15,7 @@ Here is an example of a model modifier targeting the torch block and the lit sta
       {
          "block": "redstone_torch",
          "properties": {
-            "lit": true
+            "lit": "true"
          }
       }
    ],
