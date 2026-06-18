@@ -111,7 +111,8 @@ The following 7 entity predicates are available:
   - `min_height`: the minimum altitude
   - `max_height`: the maximum altitude
 - `biome`: holds if the entity is in one of the specified biomes
-  - `biomes`: an array of valid biomes
+  - `biome`/`biomes`: a biome or array of biomes that should be matched
+  - `ignore_missing`: boolean, when true any missing biomes will be ignored, useful for modded biomes which may not always be present
 - `dimension`: holds if the entity is in the specified dimension
   - `dimension`: the dimension the entity should be in
 - `is_baby`: holds if the given entity is a baby
