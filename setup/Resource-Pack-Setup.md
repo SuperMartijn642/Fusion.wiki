@@ -26,7 +26,7 @@ The section should contain a `min_version` property indicating the Fusion versio
 ```
 
 To find the Fusion version, you can check [Modrinth](https://modrinth.com/mod/fusion-connected-textures/versions).
-As an example, if you want to target `1.2.0a-neoforge-mc1.21`, you would put `1.2.0` for the `min_version` property.  
+As an example, if you want to target `1.3.0a-neoforge-mc1.21`, you would put `1.3.0` for the `min_version` property.  
 
 > [!NOTE]  
 > Fusion works the same for all modloaders, hence specifying a specific modloader is not necessary.
