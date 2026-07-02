@@ -101,14 +101,16 @@ There are 10 block model predicates:
   - `dimension`/`dimensions`: a dimension or array of dimensions that should be matched
   - `ignore_missing`: boolean, when true any missing dimension will be ignored, useful for modded dimensions which may not always be present
 - `match_block`: true if the block at one of the specified offsets matches one of the specified blocks
-  - `offset`/`offsets`: array of 3 integers or array of array of 3 integers, >=-1 <=1, corresponding to the offsets that should be checked
+  - `offset`/`offsets`: array of 3 integers or array of arrays of 3 integers, >=-1 <=1, corresponding to the offsets that should be checked
   - `block`/`blocks`: a block or array of blocks that should be matched
   - `ignore_missing`: boolean, when true any missing blocks will be ignored, useful for modded blocks which may not always be present
+  - `apply_model_rotation`: boolean, whether to apply model transform to this predicate, true by default
 - `match_state`:
-  - `offset`/`offsets`: array of 3 integers or array of array of 3 integers, >=-1 <=1, corresponding to the offsets that should be checked
+  - `offset`/`offsets`: array of 3 integers or array of arrays of 3 integers, >=-1 <=1, corresponding to the offsets that should be checked
   - `block`/`blocks`: a block or array of blocks that should be matched
   - `properties`: an object where each key is the name of the property and its corresponding value is an array with allowed values for the property
   - `ignore_missing`: boolean, when true any missing blocks will be ignored, useful for modded blocks which may not always be present
+  - `apply_model_rotation`: boolean, whether to apply model transform to this predicate, true by default
 - `and`: true if all specified predicates are true
   - `predicates`: predicates that all need to be satisfied
 - `or`: true if at least one of the specified predicates is true
