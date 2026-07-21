@@ -17,11 +17,12 @@ Here is an overview of the properties of a block model modifier:
 
 #### Model entries:
 
-|           key           |                    values                    | default | description                                       |
-|:-----------------------:|:--------------------------------------------:|:-------:|---------------------------------------------------|
+|           key           |                      values                       | default | description                                       |
+|:-----------------------:|:-------------------------------------------------:|:-------:|---------------------------------------------------|
 |         `model`         |      model data or location<br/> of a model       |  None   | Model to use                                      |
 |      `conditions`       | model predicate or array<br/> of model predicates | `true`  | Conditions for using the model                    |
-| `show_breaking_overlay` |              `true` or `false`               | `true`  | Whether to show the breaking overlay on the model |
+| `show_breaking_overlay` |                 `true` or `false`                 | `true`  | Whether to show the breaking overlay on the model |
+|     `random_offset`     |      random offset type (see section below)       | `none`  | Random offset to apply to the model               |
 
 ## Targets
 
@@ -153,6 +154,47 @@ A block model modifier that disables the breaking overlay for an appended model 
     {
       "model": "block/diamond_ore_overlay",
       "show_breaking_overlay": false
+    }
+  ]
+}
+```
+
+## Random offset
+Each block has a hardcoded random offset function that is applied to its model. Fusion allows overwriting this random offset.
+This is done through the `random_offset` property for model entries.
+
+There are 3 types of random offset types to pick from: `none` will apply no random offset to the model and is the default value, `match_block` will apply the hardcoded random offset of the block, and `xyz` allows for a random offset with a range for each axis.
+The `xyz` type has the following properties:
+
+|  key   |        values         | default | description                                                    |
+|:------:|:---------------------:|:-------:|----------------------------------------------------------------|
+| `seed` |        integer        |  None   | Seed used to generate the random offset                        |
+|  `x`   | array of two integers | `[0,0]` | Range for the random offset on the x-axis in 1/16th of a block |
+|  `y`   | array of two integers | `[0,0]` | Range for the random offset on the y-axis in 1/16th of a block |
+|  `z`   | array of two integers | `[0,0]` | Range for the random offset on the z-axis in 1/16th of a block |
+
+Here is an example that uses each of the random offset types:
+```json
+{
+  "targets": [
+    "oxeye_daisy"
+  ],
+  "append_models": [
+    {
+      "model": "block/short_grass",
+      "random_offset": "match_block"
+    },
+    {
+      "model": "block/snow_layer",
+      "random_offset": "none"
+    },
+    {
+      "model": "block/torch",
+      "random_offset": {
+        "type": "xyz",
+        "x": [-14, -2],
+        "z": [2, 14]
+      }
     }
   ]
 }
