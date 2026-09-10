@@ -7,30 +7,33 @@ The base model type is an extension of the vanilla model format with properties 
 
 The base model type adds the following properties to the vanilla model format:
 
-|         key         |      values       | default | description                                                 |
-|:-------------------:|:-----------------:|:-------:|-------------------------------------------------------------|
-|     `emissive`      | `true` or `false` | `false` | Whether the model is emissive                               |
-| `ambient_occlusion` | `true` or `false` | `true`  | Whether the model should be rendered with ambient occlusion |
-|       `shade`       | `true` or `false` | `true`  | Whether the model should be shaded                          |
-|     `gui_light`     |  `front`, `side`  | `side`  | Lighting to use when the model is rendered in a gui         |
+|            key             |                     values                     | default | description                                                 |
+|:--------------------------:|:----------------------------------------------:|:-------:|-------------------------------------------------------------|
+|         `emissive`         |               `true` or `false`                | `false` | Whether the model is emissive                               |
+|    `ambient_occlusion`     |               `true` or `false`                | `true`  | Whether the model should be rendered with ambient occlusion |
+|          `shade`           |               `true` or `false`                | `true`  | Whether the model should be shaded, 26.2 and below only     |
+| `shade_direction_override` | `up`, `down`, `north`, `east`, `south`, `west` |  None   | Direction to use for shade, 26.3 and above only             |
+|        `gui_light`         |                `front`, `side`                 | `side`  | Lighting to use when the model is rendered in a gui         |
 
 #### Elements:
 
-|         key         |      values       | default | description                                                        |
-|:-------------------:|:-----------------:|:-------:|--------------------------------------------------------------------|
-|     `emissive`      | `true` or `false` | `false` | Whether the element is emissive                                    |
-| `ambient_occlusion` | `true` or `false` | `true`  | Whether the element should be rendered with ambient occlusion      |
-|       `shade`       | `true` or `false` | `true`  | Whether the element should be shaded                               |
-|  `light_emission`   | integer, >=0 <=15 |    0    | Base light-level of the element (in vanilla for Minecraft 1.21.1+) |
+|            key             |                     values                     | default | description                                                        |
+|:--------------------------:|:----------------------------------------------:|:-------:|--------------------------------------------------------------------|
+|         `emissive`         |               `true` or `false`                | `false` | Whether the element is emissive                                    |
+|    `ambient_occlusion`     |               `true` or `false`                | `true`  | Whether the element should be rendered with ambient occlusion      |
+|          `shade`           |               `true` or `false`                | `true`  | Whether the element should be shaded, 26.2 and below only          |
+| `shade_direction_override` | `up`, `down`, `north`, `east`, `south`, `west` |  None   | Direction to use for shade, 26.3 and above only                    |
+|      `light_emission`      |               integer, >=0 <=15                |    0    | Base light-level of the element (in vanilla for Minecraft 1.21.1+) |
 
 #### Element faces:
 
-|         key         |      values       | default | description                                                |
-|:-------------------:|:-----------------:|:-------:|------------------------------------------------------------|
-|     `emissive`      | `true` or `false` | `false` | Whether the face is emissive                               |
-| `ambient_occlusion` | `true` or `false` | `true`  | Whether the face should be rendered with ambient occlusion |
-|       `shade`       | `true` or `false` | `true`  | Whether the face should be shaded                          |
-|  `light_emission`   | integer, >=0 <=15 |    0    | Base light-level of the face                               |
+|            key             |                     values                     | default | description                                                |
+|:--------------------------:|:----------------------------------------------:|:-------:|------------------------------------------------------------|
+|         `emissive`         |               `true` or `false`                | `false` | Whether the face is emissive                               |
+|    `ambient_occlusion`     |               `true` or `false`                | `true`  | Whether the face should be rendered with ambient occlusion |
+|          `shade`           |               `true` or `false`                | `true`  | Whether the face should be shaded, 26.2 and below only     |
+| `shade_direction_override` | `up`, `down`, `north`, `east`, `south`, `west` |  None   | Direction to use for shade, 26.3 and above only            |
+|      `light_emission`      |               integer, >=0 <=15                |    0    | Base light-level of the face                               |
 
 Here is an example of what the data for a base model can look like:
 

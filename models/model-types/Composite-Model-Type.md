@@ -3,20 +3,21 @@
 The composite model type allows combining multiple models into one. Each combined model can have conditions and can be translated, scaled, and rotated.
 
 > [!Tip]  
-> A description of the `emissive`, `ambient_occlusion`, `shade`, and `gui_light` properties is available on the page for [the `base` model type](Base-Model-Type) and for the `display` and `textures`
+> A description of the `emissive`, `ambient_occlusion`, `shade_direction_override`, and `gui_light` properties is available on the page for [the `base` model type](Base-Model-Type) and for the `display` and `textures`
 > properties [on the Minecraft Wiki](https://minecraft.wiki/w/Model#:~:text=Navigation-,Block%20models,-%5Bedit%20%7C).
 
 Composite models have the following properties:
 
-|         key         |         values         | default | description                                                        |
-|:-------------------:|:----------------------:|:-------:|--------------------------------------------------------------------|
-|      `models`       | array of model entries |  None   | Models that should be combined                                     |
-|     `textures`      |  map of texture keys   |  None   | Specifies materials for texture keys, same as vanilla              |
-|      `display`      |   map of transforms    |  None   | Specifies transforms for different tranform types, same as vanilla |
-|     `emissive`      |   `true` or `false`    | `false` | Whether the model is emissive                                      |
-| `ambient_occlusion` |   `true` or `false`    | `true`  | Whether the model should be rendered with ambient occlusion        |
-|       `shade`       |   `true` or `false`    | `true`  | Whether the model should be shaded                                 |
-|     `gui_light`     |    `front`, `side`     | `side`  | Lighting to use when the model is rendered in a gui                |
+|            key             |                     values                     | default | description                                                        |
+|:--------------------------:|:----------------------------------------------:|:-------:|--------------------------------------------------------------------|
+|          `models`          |             array of model entries             |  None   | Models that should be combined                                     |
+|         `textures`         |              map of texture keys               |  None   | Specifies materials for texture keys, same as vanilla              |
+|         `display`          |               map of transforms                |  None   | Specifies transforms for different tranform types, same as vanilla |
+|         `emissive`         |               `true` or `false`                | `false` | Whether the model is emissive                                      |
+|    `ambient_occlusion`     |               `true` or `false`                | `true`  | Whether the model should be rendered with ambient occlusion        |
+|          `shade`           |               `true` or `false`                | `true`  | Whether the model should be shaded, 26.2 and below only            |
+| `shade_direction_override` | `up`, `down`, `north`, `east`, `south`, `west` |  None   | Direction to use for shade, 26.3 and above only                    |
+|        `gui_light`         |                `front`, `side`                 | `side`  | Lighting to use when the model is rendered in a gui                |
 
 #### Model entry:
 
