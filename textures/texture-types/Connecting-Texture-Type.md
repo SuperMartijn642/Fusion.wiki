@@ -15,6 +15,8 @@ Connecting textures have the following properties:
 |    `sub_texture`     |                           Texture metadata                           |      None       | Metadata used for each tile as if each tile were its own texture          |
 | `per_tile_animation` |                          `true` or `false`                           |     `false`     | Whether each tile contains its animation frames                           |
 
+The `connections` property can be a single connection predicate or an array of connection predicates. When an array is used, the texture connects when at least one of the predicates is true.
+
 Here is an example of what the metadata file for a connecting texture could look like:
 
 ```json
@@ -43,7 +45,7 @@ Here is an example of what the metadata file for a connecting texture could look
 
 ## Layouts
 
-Fusion offers 5 connected texture layouts: pieced, simple, full, vertical, horizontal, compact and overlay. This section will go over all the layouts.
+Fusion offers 7 connected texture layouts: pieced, simple, full, vertical, horizontal, compact and overlay. This section will go over all the layouts.
 If you are getting started and are unsure which layout to use, the `pieced` layout is recommended.
 
 > [!TIP]  
@@ -193,17 +195,17 @@ There are 13 types of connection predicates available:
     - `ignore_missing`: boolean, when true any missing blocks will be ignored, useful for modded blocks which may not always be present
 - `match_state`: true if the block in the connection direction matches the specified blocks and the specified block properties
     - `block`/`blocks`: a block or array of blocks that should be matched
-    - `properties`: an object where each key is the name of the property and its corresponding value is an array with allowed values for the property
+    - `properties`: an object where each key is the name of the property and its corresponding value is a value or an array with allowed values for the property, at least one property is required
     - `ignore_missing`: boolean, when true any missing blocks will be ignored, useful for modded blocks which may not always be present
 - `match_block_in_front`: true if the block in front of the block in the connection direction matches the specified blocks
     - `block`/`blocks`: a block or array of blocks that should be matched
     - `ignore_missing`: boolean, when true any missing blocks will be ignored, useful for modded blocks which may not always be present
 - `match_state_in_front`: true if the block in front of the block in the connection direction matches the specified blocks and the specified block properties
     - `block`/`blocks`: a block or array of blocks that should be matched
-    - `properties`: an object where each key is the name of the property and its corresponding value is an array with allowed values for the property
+    - `properties`: an object where each key is the name of the property and its corresponding value is a value or an array with allowed values for the property, at least one property is required
     - `ignore_missing`: boolean, when true any missing blocks will be ignored, useful for modded blocks which may not always be present
 - `is_direction`: true if the connection direction is one of the specified directions
-    - `direction`/`directions`: a direction or array of directions that should be matched, directions `top`, `top_right`, `right`, `bottom_right`, `bottom`, `bottom_left`, `left`, `top_left`
+    - `direction`/`directions`: a direction or array of directions that should be matched, the same direction may not be listed twice, directions `top`, `top_right`, `right`, `bottom_right`, `bottom`, `bottom_left`, `left`, `top_left`
 - `is_face_visible`: true if the face of the block in the connection direction is visible, i.e. not covered by some opaque block
 - `and`: true if all specified predicates are true
     - `predicates`: predicates that all need to be satisfied
@@ -234,14 +236,14 @@ Evaluates to true when the block in the connection direction is a Redstone Torch
   ```json
   {
       "type": "match_block",
-      "block": "restone_torch"
+      "block": "redstone_torch"
   }
   ```
 Evaluates to true when the block in the connection direction is a Redstone Torch or a Cogwheel from Create. If Create is not installed, `create:cogwheel` will be ignored.
   ```json
   {
       "type": "match_block",
-      "blocks": ["restone_torch", "create:cogwheel"],
+      "blocks": ["redstone_torch", "create:cogwheel"],
       "ignore_missing": true
   }
   ```
@@ -250,7 +252,7 @@ Evaluates to true when the block in the connection direction is a Redstone Torch
   ```json
   {
       "type": "match_state",
-      "block": "restone_torch",
+      "block": "redstone_torch",
       "properties": {
           "lit": "false"
       }
@@ -260,7 +262,7 @@ Evaluates to true when the block in the connection direction is a Redstone Torch
   ```json
   {
       "type": "match_state",
-      "blocks": ["restone_torch", "create:rose_quartz_lamp"],
+      "blocks": ["redstone_torch", "create:rose_quartz_lamp"],
       "ignore_missing": true,
       "properties": {
           "lit": "false"
@@ -272,14 +274,14 @@ Evaluates to true when the block in front of the block in the connection directi
   ```json
   {
       "type": "match_block_in_front",
-      "block": "restone_torch"
+      "block": "redstone_torch"
   }
   ```
 Evaluates to true when the block in front of the block in the connection direction is a Redstone Torch or a Cogwheel from Create. If Create is not installed, `create:cogwheel` will be ignored.
   ```json
   {
       "type": "match_block_in_front",
-      "blocks": ["restone_torch", "create:cogwheel"],
+      "blocks": ["redstone_torch", "create:cogwheel"],
       "ignore_missing": true
   }
   ```
@@ -288,7 +290,7 @@ Evaluates to true when the block in front of the block in the connection directi
   ```json
   {
       "type": "match_state_in_front",
-      "block": "restone_torch",
+      "block": "redstone_torch",
       "properties": {
           "lit": "false"
       }
@@ -298,7 +300,7 @@ Evaluates to true when the block in front of the block in the connection directi
   ```json
   {
       "type": "match_state_in_front",
-      "blocks": ["restone_torch", "create:rose_quartz_lamp"],
+      "blocks": ["redstone_torch", "create:rose_quartz_lamp"],
       "ignore_missing": true,
       "properties": {
           "lit": "false"
