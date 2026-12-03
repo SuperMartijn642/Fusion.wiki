@@ -14,7 +14,8 @@ To this end, Fusion adds a new property to the `pack.mcmeta` file. The property 
     }
 }
 ```
-The `overrides_folder` property defines a folder which contains files which should override your regular files when Fusion is loaded.
+The `overrides_folder` property defines a folder which contains files which should override your regular files when Fusion is loaded.  
+The folder name may only contain lowercase letters, digits, and the characters `/`, `.`, `_` and `-`, and the folder cannot be inside `assets` or `data`.
 
 ### Example
 Here is an example of a resourcepack with two glass textures. The glass texture in the regular `assets` folder will be used when Fusion is not installed and the one in `fusion-overrides/assets` will be used when Fusion is installed.
