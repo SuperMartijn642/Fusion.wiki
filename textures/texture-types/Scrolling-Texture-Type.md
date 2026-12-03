@@ -4,7 +4,8 @@ Scrolling textures are a type of animated texture similar to vanilla's animated 
 The scrolling texture type uses the identifier `scrolling` and has the following properties:
 
 > [!NOTE]  
-> Random textures also support all properties of the [`base` texture type](Base-Texture-Type).
+> Scrolling textures also support all properties of the [`base` texture type](Base-Texture-Type).  
+> Scrolling textures cannot be combined with vanilla animation data.
 
 |      key       |                         values                         |    default    | description                                                         |
 |:--------------:|:------------------------------------------------------:|:-------------:|---------------------------------------------------------------------|
@@ -35,7 +36,7 @@ Here is an example of the scrolling texture type used to create a conveyor belt:
 ```
 
 </td><td>
-<img width='300' src='images/scrolling%20conveyor.gif' alt='Connected model example'>
+<img width='300' src='images/scrolling%20conveyor.gif' alt='Scrolling conveyor belt example'>
 </td></tr></table>
 
 ## Loop type
@@ -80,7 +81,7 @@ Here is an example of an electronic board to show the difference between the loo
 ```
 
 </td><td>
-<img width='300' src='images/scrolling%20board%20reset.gif' alt="Scrolling board with the 'wrap' loop type">
+<img width='300' src='images/scrolling%20board%20reset.gif' alt="Scrolling board with the 'reset' loop type">
 </td></tr>
 <tr><td>
 
@@ -99,5 +100,5 @@ Here is an example of an electronic board to show the difference between the loo
 ```
 
 </td><td>
-<img width='300' src='images/scrolling%20board%20reverse.gif' alt="Scrolling board with the 'wrap' loop type">
+<img width='300' src='images/scrolling%20board%20reverse.gif' alt="Scrolling board with the 'reverse' loop type">
 </td></tr></table>
