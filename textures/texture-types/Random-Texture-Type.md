@@ -11,7 +11,7 @@ The random texture type uses the identifier `random` and has the following prope
 |:--------------------:|:----------------------------------------------:|:-----------------:|---------------------------------------------------------------------|
 |        `rows`        |               integer, >0 <=100                |        `1`        | Number of rows of tiles in the image                                |
 |      `columns`       |               integer, >0 <=100                |        `1`        | Number of columns of tiles in the image                             |
-| `randomness_source`  | `position`, `position_facing`,<br/> `position_axis` | `position_facing` | Inputs used for the randomness when picking a tile                  |
+|   `random_source`    | `position`, `position_facing`,<br/> `position_axis` | `position_facing` | Inputs used for the randomness when picking a tile                  |
 |        `seed`        |                    integer                     |       none        | Seed used to generate random numbers when picking which tile to use |
 |    `sub_texture`     |                Texture metadata                |       None        | Metadata used for each tile as if each tile were its own texture    |
 | `per_tile_animation` |               `true` or `false`                |      `false`      | Whether each tile contains its animation frames                     |
@@ -28,7 +28,7 @@ Here is an example of tuff bricks with some random variations.
     "type": "random",
     "rows": 2,
     "columns": 3,
-    "randomness_source": "position",
+    "random_source": "position",
     "seed": 5627
   }
 }
