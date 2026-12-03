@@ -27,7 +27,7 @@ For item model predicates in a block context, a stack is created from the block'
   <summary> Examples of general model predicates </summary>
 
 #### `block_and_item`
-Evaluates to true when the block is in a desert in **a block context** and to true when the number of items in the stack is greater than 10 **in an item context**.
+Evaluates to true when the block is in a desert in **a block context** and to true when the number of items in the stack is at least 10 **in an item context**.
 ```json
 {
   "type": "block_and_item",
@@ -42,7 +42,7 @@ Evaluates to true when the block is in a desert in **a block context** and to tr
 }
 ```
 #### `and`
-Evaluates to true when the item contains the Night Vision potion effect **and** the number of items in the stack is greater than 10.
+Evaluates to true when the item contains the Night Vision potion effect **and** the number of items in the stack is at least 10.
 ```json
 {
   "type": "and",
@@ -91,24 +91,24 @@ Evaluates to true when the block is **not** sand.
 ## Block model predicates
 
 There are 10 block model predicates:
-- `altitude`: true if the block is between the specified y-values
+- `altitude`: true if the block is between the specified y-values, at least one of `min_height` and `max_height` is required
   - `min_height`: y-value that the block needs to be at or above
   - `max_height`: y-value that the block needs to be at or below
 - `biome`: true if the block is in one of the specified biomes
   - `biome`/`biomes`: a biome or array of biomes that should be matched
   - `ignore_missing`: boolean, when true any missing biomes will be ignored, useful for modded biomes which may not always be present
 - `dimension`: true if the block is in one of the specified dimensions
-  - `dimension`/`dimensions`: a dimension or array of dimensions that should be matched
+  - `dimension`/`dimensions`: a single dimension (`dimension`) or an array of dimensions (`dimensions`) that should be matched
   - `ignore_missing`: boolean, when true any missing dimension will be ignored, useful for modded dimensions which may not always be present
 - `match_block`: true if the block at one of the specified offsets matches one of the specified blocks
   - `offset`/`offsets`: array of 3 integers or array of arrays of 3 integers, >=-1 <=1, corresponding to the offsets that should be checked
   - `block`/`blocks`: a block or array of blocks that should be matched
   - `ignore_missing`: boolean, when true any missing blocks will be ignored, useful for modded blocks which may not always be present
   - `apply_model_rotation`: boolean, whether to apply model transform to this predicate, true by default
-- `match_state`:
+- `match_state`: true if the block at one of the specified offsets matches one of the specified blocks and the specified block properties
   - `offset`/`offsets`: array of 3 integers or array of arrays of 3 integers, >=-1 <=1, corresponding to the offsets that should be checked
   - `block`/`blocks`: a block or array of blocks that should be matched
-  - `properties`: an object where each key is the name of the property and its corresponding value is an array with allowed values for the property
+  - `properties`: an object where each key is the name of the property and its corresponding value is a value or an array with allowed values for the property, at least one property is required
   - `ignore_missing`: boolean, when true any missing blocks will be ignored, useful for modded blocks which may not always be present
   - `apply_model_rotation`: boolean, whether to apply model transform to this predicate, true by default
 - `and`: true if all specified predicates are true
@@ -159,7 +159,7 @@ Evaluates to true when the block is in the end or in the nether.
 ```json
 {
   "type": "dimension",
-  "dimension": ["the_end", "the_nether"]
+  "dimensions": ["the_end", "the_nether"]
 }
 ```
 #### `match_block`
@@ -190,7 +190,7 @@ Evaluates to true when there is an Oak Trapdoor or an Acacia Trapdoor above or b
 Evaluates to true when the block is an Oak Trapdoor that is open.
 ```json
 {
-  "type": "match_block",
+  "type": "match_state",
   "block": "oak_trapdoor",
   "properties": {
     "open": ["true"]
@@ -200,7 +200,7 @@ Evaluates to true when the block is an Oak Trapdoor that is open.
 Evaluates to true when the block above the model is an Oak Trapdoor that is open.
 ```json
 {
-  "type": "match_block",
+  "type": "match_state",
   "offset": [0,1,0],
   "block": "oak_trapdoor",
   "properties": {
@@ -211,7 +211,7 @@ Evaluates to true when the block above the model is an Oak Trapdoor that is open
 Evaluates to true when there is an Oak Trapdoor or an Acacia Trapdoor that is open above or below the model.
 ```json
 {
-  "type": "match_block",
+  "type": "match_state",
   "offset": [[0,-1,0], [0,1,0]],
   "blocks": ["oak_trapdoor", "acacia_trapdoor"],
   "properties": {
@@ -241,7 +241,7 @@ Evaluates to true when the model is above y-level 120 **and** the block above th
 Evaluates to true when the model is above y-level 120 **or** the block above the model is Snow.
 ```json
 {
-  "type": "and",
+  "type": "or",
   "predicates": [
     {
       "type": "altitude",
@@ -272,25 +272,31 @@ Evaluates to true when the block below the model is **not** water.
 ## Item model predicates
 
 There are 10 item model predicates:
-- `count`: true if the number of items in the stack is between the specified minimum and maximum
-  - `min`: minimum number of items
+- `count`: true if the number of items in the stack is between the specified minimum and maximum, both inclusive
+  - `min`: minimum number of items, cannot be combined with `min_percentage`
   - `min_percentage`: minimum number of items as a percentage of the maximum stack size, value between 0 and 1
-  - `max`: maximum number of items
+  - `max`: maximum number of items, cannot be combined with `max_percentage`
   - `max_percentage`: maximum number of items as a percentage of the maximum stack size, value between 0 and 1
-- `durability`: true if the remaining durability of the item is between the specified minimum and maximum
-  - `min`: minimum durability value
+
+  At least one of these properties is required and the minimum cannot be larger than the maximum. The minimum is 0 and the maximum is the maximum stack size by default.
+- `durability`: true if the remaining durability of the item is between the specified minimum and maximum, both inclusive
+  - `min`: minimum durability value, cannot be combined with `min_percentage`
   - `min_percentage`: minimum durability value as a percentage of the total durability of the item, value between 0 and 1
-  - `max`: maximum durability value
+  - `max`: maximum durability value, cannot be combined with `max_percentage`
   - `max_percentage`: maximum durability as a percentage of the total durability of the item, value between 0 and 1
+
+  At least one of these properties is required and the minimum cannot be larger than the maximum. The minimum is 0 and the maximum is the total durability by default.
 - `enchantment`: true when the item's level of the specified enchantment is between the specified values
   - `enchantment`: enchantment to be matched
-  - `min_level`: minimum level of the enchantment
-  - `max_level`: maximum level of the enchantment
-- `match_custom_name`:
-  - `match_type`: how to match the name, one of `equals`, `starts_with`, `ends_with`, `contains`, `regex`
-  - `text`: text to match
-- `potion`: true if the item matches one of the specified potion type
-  - `potion`/`potions`: type of or array of types of potions that should be matches
+  - `min_level`: minimum level of the enchantment, value between 0 and 255, `1` by default (or `0` when `max_level` is `0`)
+  - `max_level`: maximum level of the enchantment, value between 0 and 255, `255` by default
+  - `ignore_missing`: boolean, when true a missing enchantment will be ignored, useful for modded enchantments which may not always be present
+- `match_custom_name`: true if the item has a custom name which matches the specified text
+  - `match_type`: how to match the name, one of `equals` (default), `starts_with`, `ends_with`, `contains`, `regex`
+  - `text`: text to match, required
+- `potion`: true if the item matches the specified potion type
+  - `potion`: type of potion that should be matched
+  - `ignore_missing`: boolean, when true a missing potion will be ignored, useful for modded potions which may not always be present
 - `and`: true if all specified predicates are true
   - `predicates`: predicates that all need to be satisfied
 - `or`: true if at least one of the specified predicates is true
@@ -310,21 +316,21 @@ There are 10 item model predicates:
   <summary> Examples of item model predicates </summary>
 
 #### `count`
-Evaluates to true when the number of items in the stack is greater than 10.
+Evaluates to true when the number of items in the stack is at least 10.
 ```json
 {
   "type": "count",
   "min": 10
 }
 ```
-Evaluates to true when the number of items in the stack is less than 90% of the max stack size.
+Evaluates to true when the number of items in the stack is at most 90% of the max stack size.
 ```json
 {
   "type": "count",
   "max_percentage": 0.9
 }
 ```
-Evaluates to true when the number of items in the stack is greater than 10% of the max stack size and less than 20.
+Evaluates to true when the number of items in the stack is at least 10% of the max stack size and at most 20.
 ```json
 {
   "type": "count",
@@ -333,21 +339,21 @@ Evaluates to true when the number of items in the stack is greater than 10% of t
 }
 ```
 #### `durability`
-Evaluates to true when the remaining durability of the item is greater than 100.
+Evaluates to true when the remaining durability of the item is at least 100.
 ```json
 {
   "type": "durability",
   "min": 100
 }
 ```
-Evaluates to true when the remaining durability of the item is less than 90% of the total durability.
+Evaluates to true when the remaining durability of the item is at most 90% of the total durability.
 ```json
 {
   "type": "durability",
   "max_percentage": 0.9
 }
 ```
-Evaluates to true when the remaining durability of the item is greater than 20% of the total durability and less than 1000.
+Evaluates to true when the remaining durability of the item is at least 20% of the total durability and at most 1000.
 ```json
 {
   "type": "durability",
@@ -418,7 +424,7 @@ Evaluates to true when the item has a custom name and the name contains a word f
 {
   "type": "match_custom_name",
   "match_type": "regex",
-  "text": "[a-zA-z]+ Spear"
+  "text": "[a-zA-Z]+ Spear"
 }
 ```
 #### `potion`
@@ -429,15 +435,24 @@ Evaluates to true when the item contains the Night Vision potion effect.
   "potion": "night_vision"
 }
 ```
-Evaluates to true when the item contains the Night Vision or Slowness potion effects.
+Evaluates to true when the item contains the Night Vision or Slowness potion effects, using an `or` predicate.
 ```json
 {
-  "type": "potion",
-  "potion": ["night_vision", "slowness"]
+  "type": "or",
+  "predicates": [
+    {
+      "type": "potion",
+      "potion": "night_vision"
+    },
+    {
+      "type": "potion",
+      "potion": "slowness"
+    }
+  ]
 }
 ```
 #### `and`
-Evaluates to true when the item contains the Night Vision potion effect **and** the number of items in the stack is greater than 10.
+Evaluates to true when the item contains the Night Vision potion effect **and** the number of items in the stack is at least 10.
 ```json
 {
   "type": "and",
@@ -454,7 +469,7 @@ Evaluates to true when the item contains the Night Vision potion effect **and** 
 }
 ```
 #### `or`
-Evaluates to true when the item has full durability **or** the number of items in the stack is greater than 2.
+Evaluates to true when the item has full durability **or** the number of items in the stack is at least 2.
 ```json
 {
   "type": "or",
@@ -471,7 +486,7 @@ Evaluates to true when the item has full durability **or** the number of items i
 }
 ```
 #### `not`
-Evaluates to true when the item does **not** contain the Luck portion effect.
+Evaluates to true when the item does **not** contain the Luck potion effect.
 ```json
 {
   "type": "not",
