@@ -23,7 +23,7 @@ The base model type adds the following properties to the vanilla model format:
 |    `ambient_occlusion`     |               `true` or `false`                | `true`  | Whether the element should be rendered with ambient occlusion      |
 |          `shade`           |               `true` or `false`                | `true`  | Whether the element should be shaded, 26.2 and below only          |
 | `shade_direction_override` | `up`, `down`, `north`, `east`, `south`, `west` |  None   | Direction to use for shade, 26.3 and above only                    |
-|      `light_emission`      |               integer, >=0 <=15                |    0    | Base light-level of the element (in vanilla for Minecraft 1.21.1+) |
+|      `light_emission`      |               integer, >=0 <=15                |    0    | Base light-level of the element (in vanilla for Minecraft 1.21.2+) |
 
 #### Element faces:
 
@@ -84,9 +84,38 @@ Here is an example of what the data for a base model can look like:
 }
 ```
 
+The example above uses `shade`, which only works for Minecraft 26.2 and below. For Minecraft 26.3 and above, `shade_direction_override` is used instead. Here is an example of a model which uses `shade_direction_override`:
+
+```json
+{
+  "loader": "fusion:model",
+  "type": "base",
+  "textures": {
+    "all": "block/cobblestone",
+    "particle": "#all"
+  },
+  "shade_direction_override": "up",
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "up": {
+          "texture": "#all",
+          "cullface": "up"
+        }
+      }
+    }
+  ]
+}
+```
+
+> [!NOTE]  
+> Before Fusion 1.3.17, the `shade_direction_override` property only works on the model level. Using it on elements or faces makes the model fail to load before Fusion 1.3.17.
+
 ## Gui light
 
-The `gui_light` property determines the direction of lighting when the model is rendered in a gui. In vanilla, the lighting is always `side` except for generated item models, i.e.models that have use `minecraft:item/generated` as a parent.
+The `gui_light` property determines the direction of lighting when the model is rendered in a gui. In vanilla, the lighting is always `side` except for generated item models, i.e. models that use `minecraft:item/generated` as a parent.
 Here is an example of what Orange Concrete and Copper Ingot look like for the different `gui_light` values:
 <table><tr><td>
 
