@@ -12,7 +12,7 @@ Composite models have the following properties:
 |:--------------------------:|:----------------------------------------------:|:-------:|--------------------------------------------------------------------|
 |          `models`          |             array of model entries             |  None   | Models that should be combined                                     |
 |         `textures`         |              map of texture keys               |  None   | Specifies materials for texture keys, same as vanilla              |
-|         `display`          |               map of transforms                |  None   | Specifies transforms for different tranform types, same as vanilla |
+|         `display`          |               map of transforms                |  None   | Specifies transforms for different transform types, same as vanilla |
 |         `emissive`         |               `true` or `false`                | `false` | Whether the model is emissive                                      |
 |    `ambient_occlusion`     |               `true` or `false`                | `true`  | Whether the model should be rendered with ambient occlusion        |
 |          `shade`           |               `true` or `false`                | `true`  | Whether the model should be shaded, 26.2 and below only            |
@@ -25,7 +25,7 @@ Composite models have the following properties:
 |:-----------:|:-------------------------------------------------:|:-------:|---------------------------------|
 |   `model`   |      model data or location<br/> of a model       |  None   | Model to use                    |
 | `transform` |                array of transforms                |  None   | Transformations for the model   |
-| `condition` | model predicate or array<br/> of model predicates | `true`  | Conditions for adding the model |
+| `condition` |                 model predicate                   | `true`  | Condition for adding the model  |
 
 #### Transform:
 
@@ -34,17 +34,18 @@ Composite models have the following properties:
 |    `type`     | `translate`, `scale`, `rotate` |   None    | Type of transformation          |
 | `translation` |       array of 3 numbers       |   None    | Offset to apply                 |
 |   `scaling`   |  number or array of 3 numbers  |   None    | Factors to scale by             |
-|    `axis`     |         `x`, `y`, `z`          |   None    | Axis to that is rotated around  |
+|    `axis`     |         `x`, `y`, `z`          |   None    | Axis that is rotated around     |
 |    `angle`    |             number             |   None    | Angle of rotation in degrees    |
+|  `rotation`   |       array of 3 numbers       |   None    | Angles in degrees to rotate around the x, y, and z axis, instead of `axis` and `angle` |
 |   `origin`    |       array of 3 numbers       | `[8,8,8]` | Point to rotate or scale around |
 
-The `models` property specifies the models that are combine. The list can contain either individual model entries or an array of model entries. For an array of model entries, the first entry for which its condition is met is used.
+The `models` property specifies the models that are combined. The list can contain either individual model entries or an array of model entries. For an array of model entries, the first entry for which its condition is met is used. The `condition` property takes a single model predicate. Use an `and` predicate to combine multiple predicates.
 
 In the example below:
 - the model for cobblestone is always present
 - the model for gravel is present if the dimension is the nether
 - the model for sand is present if the biome is a desert
-- the model for dirt is present if the model is above y=50 **and** the biome is **not** a desert
+- the model for dirt is present if the block is above y=50 **and** the biome is **not** a desert
 
 ```json
 {
@@ -147,10 +148,10 @@ Here is an example of a model for a fence post that has snow under it if there i
 
 Model entries can apply transforms to translate, scale, and rotate the model. Transforms are applied one after another in the order they are defined.
 
-There is three types of transforms: `translate`, `scale`, and `rotate`.  
+There are three types of transforms: `translate`, `scale`, and `rotate`.  
 The `translate` type offsets the model by given values. Note that the offset is in 1/16th of a block.  
 The `scale` type scales the model. Scaling can either be a single value for all axis or 3 individual values. The `origin` property specifies the point around which the model is scaled and is in 1/16th of a block.
-The `rotation` type rotates the model around a given axis. The angle by which the model is rotated is in degrees. The `origin` property specifies the point around which the model is rotated and is in 1/16th of a block.
+The `rotate` type rotates the model around a given axis, or around all three axes when `rotation` is used. The angle by which the model is rotated is in degrees. The `origin` property specifies the point around which the model is rotated and is in 1/16th of a block.
 
 Here is an example of a transform for each of the different types:
 
@@ -173,7 +174,7 @@ Here is an example of a transform for each of the different types:
 
 </td></tr><tr><td>
 
-`scale`
+`rotate`
 
 </td><td>
 
