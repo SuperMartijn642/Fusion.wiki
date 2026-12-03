@@ -11,7 +11,7 @@ Fusion adds five new texture types: base, connecting, continuous, random, and sc
   Allows for textures that are larger than a single block.
 - [Random texture type](Random-Texture-Type)  
   A type of texture that randomly picks one of multiple tiles.
-- [Scrolling texture type](Scrolling-Texture-Type)
+- [Scrolling texture type](Scrolling-Texture-Type)  
   An animated texture where the frame 'scrolls' over the image.
 
 ## How to use
@@ -29,5 +29,7 @@ specified in the section.
 }
 ```
 
+If `type` is left out, the `base` texture type is used. The `fusion:` prefix on the texture type is optional.
+
 > [!NOTE]  
-> Most of Fusion's texture types can be used in combination with the vanilla animated texture data.
+> All texture types except `scrolling` can be used in combination with the vanilla animated texture data.
