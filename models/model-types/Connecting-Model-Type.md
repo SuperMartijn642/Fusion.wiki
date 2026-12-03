@@ -1,9 +1,11 @@
 # Connecting Model Type
 
-The connecting model type specifying connection conditions for connecting textures similar to how vanilla specifies materials. 
+The connecting model type specifies connection conditions for connecting textures similar to how vanilla specifies materials. 
 
-The connecting model type adds two new properties; `connections` is a map that specifies connection predicates for each key, similar to how vanilla specifies textures. Element faces can then reference these keys with the `connections` property. If a face does not specify a
+The connecting model type adds two new properties; `connections` is a map that specifies connection predicates for each key, similar to how vanilla specifies textures. Element faces can then reference these keys with the `connections` property, with or without a `#` in front of the key. If a face does not specify a
 `connections` key, it uses its `texture` key instead.
+
+The value for each key is either a connection predicate, an array of connection predicates of which at least one needs to be true, or a string starting with `#` which references another key. The `connections` map cannot be empty.
 
 If a key is not defined in the `connections` property, connections from the `default` key will be used.
 
@@ -70,7 +72,7 @@ stone texture will use the predicates under the `default` key.
 ```
 
 For simplicity, in case the model only has one connecting texture or all textures should use the same connection predicates, the connection predicates can be specified directly under the `connections` property without using any connection
-keys.
+keys. This can be a single connection predicate or an array of connection predicates, which is the same as the `default` key.
 Here is such an example of an oak tiles block which connects to itself and acacia tiles:
 <table><tr><td>
 
